@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ku" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Animation to Telegram</title>
+    <style>
+        body {
+            background-color: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .card-container {
+            width: 320px;
+            background-color: #F4F1F9;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.5);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 2px solid #E0D0F5;
+        }
+
+        .road-track {
+            background-color: #7B7B86;
+            border-radius: 20px;
+            height: 90px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.3);
+            border: 3px solid #63636D;
+            display: flex;
+            align-items: center;
+        }
+
+        .road-track::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #fff, #fff 15px, transparent 15px, transparent 30px);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .vehicle-icon {
+            font-size: 50px;
+            position: absolute;
+            left: 15px;
+            z-index: 2;
+            transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4));
+        }
+
+        .move-forward {
+            transform: translateX(200px) scaleX(-1);
+        }
+
+        .send-btn {
+            background-color: #6B48A0;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(107, 72, 160, 0.5), inset 0 2px 0 rgba(255,255,255,0.2);
+            transition: transform 0.1s ease, background-color 0.2s;
+        }
+
+        .send-btn:active {
+            transform: scale(0.97);
+            background-color: #583b84;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="road-track">
+            <div class="vehicle-icon" id="vehicle">🚗</div>
+        </div>
+
+        <button class="send-btn" id="sendBtn">Send Message</button>
+    </div>
+
+    <script>
+        const sendBtn = document.getElementById('sendBtn');
+        const vehicle = document.getElementById('vehicle');
+
+        sendBtn.addEventListener('click', () => {
+            // جووڵاندنی سەیارەکە و گۆڕینی بۆ ڤان
+            vehicle.classList.add('move-forward');
+            vehicle.textContent = '🚐';
+
+            // کردنەوەی ئەکاونتی تیلیگرام دوای تەواوبوونی جووڵەکە (١ چرکە)
+            setTimeout(() => {
+                window.location.href = 'https://t.me/xii_c5x';
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>
